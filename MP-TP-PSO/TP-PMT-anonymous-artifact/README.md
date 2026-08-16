@@ -125,17 +125,3 @@ change only bandwidth:
 Run no unrelated loopback experiment at the same time. The `tc` command needs
 administrator privileges and affects every process using the selected
 interface.
-
-## Repository Layout
-
-```text
-src/                    reusable protocol implementations and CLI
-test/                   deterministic benchmark inputs and validation
-third_party/mpsu/       minimal attributed mq-ssPMT/shuffle source subset
-scripts/                dependency, build, smoke-test, tc, and audit helpers
-docs/                   security, reproduction, and anonymous-release notes
-```
-
-Before publishing, run `./scripts/audit-anonymity.sh` and follow
-`docs/ANONYMOUS-PUBLISHING.md`. This is a research prototype, not a hardened
-production deployment.
