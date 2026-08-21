@@ -1,4 +1,4 @@
-# Anonymous TP-PMT Protocol Artifact
+# MP-TP-PSO Protocol Artifact
 
 This repository contains the final C++ implementations and benchmark drivers
 for the TP-PMT protocol family. It intentionally excludes development
