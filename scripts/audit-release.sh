@@ -4,40 +4,25 @@ set -euo pipefail
 root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
 cd "$root"
 
+if ! command -v rg >/dev/null 2>&1; then
+  echo "Install ripgrep before running the release checks" >&2
+  exit 1
+fi
+
 fail=0
 
-private_patterns=(
-  "$(printf '/%s/' 'home')"
-  "$(printf '/%s/' 'Users')"
-  "$(printf '%s%s' 'paic' 'lab')"
-  "$(printf '%s%s' 'qiang' 'liu')"
-  "$(printf '%s/%s' 'Documents' 'ql')"
-  "$(printf '@%s' 'cau')"
-)
-
-for pattern in "${private_patterns[@]}"; do
-  if rg -n -i -F --hidden \
-      --glob '!build/**' --glob '!third_party/src/**' \
-      --glob '!third_party/install/**' --glob '!.git/**' \
-      -- "$pattern" .; then
-    echo "Found a machine-specific path or private identifier" >&2
-    fail=1
-  fi
-done
-
-if rg -n -i --hidden \
+if rg -n --hidden \
     --glob '!build/**' --glob '!third_party/src/**' \
     --glob '!third_party/install/**' --glob '!.git/**' \
-    '[[:alnum:]_.+-]+@(gmail|outlook|hotmail|qq|163|126)\.[[:alpha:]]+' .; then
-  echo "Found a personal email address" >&2
+    '/(home|Users)/' .; then
+  echo "Found a machine-specific absolute path" >&2
   fail=1
 fi
 
-private_key_marker=$(printf '%s%s' 'BEGIN ' 'PRIVATE KEY')
-if rg -n -F --hidden \
+if rg -n --hidden \
     --glob '!build/**' --glob '!third_party/src/**' \
     --glob '!third_party/install/**' --glob '!.git/**' \
-    "$private_key_marker" .; then
+    -- '-----BEGIN ((RSA|EC|DSA|OPENSSH|ENCRYPTED) )?PRIVATE KEY-----' .; then
   echo "Found private key material" >&2
   fail=1
 fi
@@ -56,4 +41,4 @@ done < <(find . \
 if ((fail)); then
   exit 1
 fi
-echo "Anonymity and secret-material audit passed."
+echo "Release hygiene checks passed."

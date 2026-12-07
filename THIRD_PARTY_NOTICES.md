@@ -15,5 +15,4 @@ are retained in the corresponding directories.
 
 The dependency bootstrap fetches the unbundled projects at the revisions in
 `VERSIONS.env`. Those projects remain governed by their upstream licenses.
-Public upstream author and project names are attribution, not artifact-author
-identity.
+Upstream copyright notices, author credits, and license terms are retained.

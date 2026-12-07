@@ -1,9 +1,16 @@
-# MP-TP-PSO Protocol Artifact
+# MP-TP-PSO
 
 This repository contains the final C++ implementations and benchmark drivers
 for the TP-PMT protocol family. It intentionally excludes development
 archives, obsolete entry points, build trees, raw results, machine-specific
 paths, and the separately modified Zenodo baseline.
+
+Clone the repository and run the commands below from its root directory:
+
+```bash
+git clone https://github.com/QIANG-crypto-230608/MP-TP-PSO.git
+cd MP-TP-PSO
+```
 
 ## Included Protocols
 
@@ -49,7 +56,7 @@ AES-NI and PCLMULQDQ. Install the system packages first:
 ```bash
 sudo apt-get update
 sudo apt-get install -y \
-  build-essential cmake git pkg-config python3 iproute2 \
+  build-essential cmake git pkg-config python3 iproute2 ripgrep \
   libsodium-dev libboost-all-dev libssl-dev libgmp-dev libfmt-dev \
   autoconf libtool nasm
 ```
@@ -138,9 +145,18 @@ src/                    reusable protocol implementations and CLI
 test/                   deterministic benchmark inputs and validation
 third_party/mpsu/       minimal attributed mq-ssPMT/shuffle source subset
 scripts/                dependency, build, smoke-test, tc, and audit helpers
-docs/                   security, reproduction, and anonymous-release notes
+docs/                   security and reproduction notes
 ```
 
-Before publishing, run `./scripts/audit-anonymity.sh` and follow
-`docs/ANONYMOUS-PUBLISHING.md`. This is a research prototype, not a hardened
-production deployment.
+## Release Hygiene
+
+Run `./scripts/audit-release.sh` before publishing changes. It checks for
+machine-specific paths, private-key material, and generated files that should
+not be committed. Author names and public contact information are permitted.
+The script is a basic hygiene check, not a comprehensive secret scanner or a
+security audit. Keep credentials and one-time preprocessing material out of
+version control.
+
+This is a research prototype, not a hardened production deployment. See
+`docs/SECURITY.md` for the threat model and preprocessing requirements, and
+`THIRD_PARTY_NOTICES.md` for dependency attribution.
