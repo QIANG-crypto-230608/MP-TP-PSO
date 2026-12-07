@@ -140,7 +140,3 @@ third_party/mpsu/       minimal attributed mq-ssPMT/shuffle source subset
 scripts/                dependency, build, smoke-test, tc, and audit helpers
 docs/                   security, reproduction, and anonymous-release notes
 ```
-
-Before publishing, run `./scripts/audit-anonymity.sh` and follow
-`docs/ANONYMOUS-PUBLISHING.md`. This is a research prototype, not a hardened
-production deployment.
